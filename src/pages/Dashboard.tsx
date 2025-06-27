@@ -1,216 +1,273 @@
 
 import React from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { Navigate } from 'react-router-dom';
+import { DashboardLayout } from '@/components/DashboardLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Shield, Users, Settings, BarChart3 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { 
+  CreditCard, 
+  ShoppingCart, 
+  ShoppingBag, 
+  X, 
+  Truck, 
+  CheckCircle, 
+  Clock,
+  TrendingUp,
+  TrendingDown,
+  AlertCircle
+} from 'lucide-react';
 
 const Dashboard = () => {
-  const { user, profile, loading } = useAuth();
+  const statsCards = [
+    {
+      title: 'Balance',
+      value: '$5.60 USD',
+      icon: CreditCard,
+      bgColor: 'bg-yellow-50',
+      iconColor: 'text-yellow-600',
+      borderColor: 'border-yellow-200'
+    },
+    {
+      title: 'Total Orders',
+      value: '54',
+      icon: ShoppingCart,
+      bgColor: 'bg-green-50',
+      iconColor: 'text-green-600',
+      borderColor: 'border-green-200'
+    },
+    {
+      title: 'Active Orders',
+      value: '20',
+      icon: ShoppingBag,
+      bgColor: 'bg-blue-50',
+      iconColor: 'text-blue-600',
+      borderColor: 'border-blue-200'
+    },
+    {
+      title: 'Cancelled Orders',
+      value: '7',
+      icon: X,
+      bgColor: 'bg-red-50',
+      iconColor: 'text-red-600',
+      borderColor: 'border-red-200'
+    },
+    {
+      title: 'On Delivery Orders',
+      value: '2',
+      icon: Truck,
+      bgColor: 'bg-yellow-50',
+      iconColor: 'text-yellow-600',
+      borderColor: 'border-yellow-200'
+    },
+    {
+      title: 'Delivered Orders',
+      value: '17',
+      icon: CheckCircle,
+      bgColor: 'bg-green-50',
+      iconColor: 'text-green-600',
+      borderColor: 'border-green-200'
+    },
+    {
+      title: 'Processing Orders',
+      value: '1',
+      icon: Clock,
+      bgColor: 'bg-blue-50',
+      iconColor: 'text-blue-600',
+      borderColor: 'border-blue-200'
+    },
+    {
+      title: 'Pending Withdraws',
+      value: '1',
+      icon: AlertCircle,
+      bgColor: 'bg-red-50',
+      iconColor: 'text-red-600',
+      borderColor: 'border-red-200'
+    }
+  ];
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-restaurant-primary"></div>
-          <p className="mt-4 text-gray-600">Memuat dashboard...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/auth" replace />;
-  }
-
-  const isSuperuser = profile?.role === 'superuser';
+  const soldAmountCards = [
+    {
+      title: 'Last 7 Days',
+      value: '$0.00 USD',
+      number: '7',
+      bgColor: 'bg-yellow-50',
+      numberColor: 'text-yellow-600'
+    },
+    {
+      title: 'Last 15 Days',
+      value: '$0.00 USD',
+      number: '15',
+      bgColor: 'bg-green-50',
+      numberColor: 'text-green-600'
+    },
+    {
+      title: 'Last 30 Days',
+      value: '$0.00 USD',
+      number: '30',
+      bgColor: 'bg-blue-50',
+      numberColor: 'text-blue-600'
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between">
+    <DashboardLayout>
+      <div className="space-y-8">
+        {/* Notification Alert */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="flex items-start space-x-3">
+            <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-              <p className="text-gray-600 mt-1">
-                Selamat datang kembali, {profile?.full_name || user.email}
+              <h3 className="font-medium text-blue-900">Please Allow / Reset Browser Notification</h3>
+              <p className="text-blue-700 text-sm mt-1">
+                If you want to get push notification then you have to allow notification from your browser
               </p>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Badge 
-                variant={isSuperuser ? "default" : "secondary"}
-                className={isSuperuser ? "bg-yellow-500 hover:bg-yellow-600" : ""}
-              >
-                {isSuperuser && <Shield className="w-3 h-3 mr-1" />}
-                {isSuperuser ? 'Superuser' : 'Employee'}
-              </Badge>
             </div>
           </div>
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Pesanan Hari Ini</CardTitle>
-              <BarChart3 className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">24</div>
-              <p className="text-xs text-muted-foreground">
-                +12% dari kemarin
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pendapatan Hari Ini</CardTitle>
-              <BarChart3 className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">Rp 2,450,000</div>
-              <p className="text-xs text-muted-foreground">
-                +8% dari kemarin
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Menu Terlaris</CardTitle>
-              <BarChart3 className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">Nasi Gudeg</div>
-              <p className="text-xs text-muted-foreground">
-                15 porsi terjual
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Status Server</CardTitle>
-              <div className="h-2 w-2 bg-green-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">Online</div>
-              <p className="text-xs text-muted-foreground">
-                Semua sistem berjalan normal
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Aksi Cepat</CardTitle>
-              <CardDescription>
-                Kelola operasional restoran dengan mudah
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <button className="p-4 border rounded-lg hover:bg-gray-50 transition-colors text-left">
-                  <div className="font-medium">Kelola Menu</div>
-                  <div className="text-sm text-gray-600">Tambah, edit, hapus menu</div>
-                </button>
-                <button className="p-4 border rounded-lg hover:bg-gray-50 transition-colors text-left">
-                  <div className="font-medium">Lihat Pesanan</div>
-                  <div className="text-sm text-gray-600">Monitor pesanan aktif</div>
-                </button>
-                <button className="p-4 border rounded-lg hover:bg-gray-50 transition-colors text-left">
-                  <div className="font-medium">Laporan</div>
-                  <div className="text-sm text-gray-600">Analisis penjualan</div>
-                </button>
-                <button className="p-4 border rounded-lg hover:bg-gray-50 transition-colors text-left">
-                  <div className="font-medium">Pengaturan</div>
-                  <div className="text-sm text-gray-600">Konfigurasi sistem</div>
-                </button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Recent Orders */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Pesanan Terbaru</CardTitle>
-              <CardDescription>
-                5 pesanan terakhir yang masuk
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {[1, 2, 3, 4, 5].map((order) => (
-                  <div key={order} className="flex items-center justify-between p-3 border rounded-lg">
-                    <div>
-                      <div className="font-medium">Pesanan #{order.toString().padStart(3, '0')}</div>
-                      <div className="text-sm text-gray-600">
-                        {order === 1 ? 'Nasi Gudeg, Es Teh' : 
-                         order === 2 ? 'Soto Ayam, Es Jeruk' :
-                         order === 3 ? 'Rendang, Nasi Putih' :
-                         order === 4 ? 'Gado-gado, Es Kelapa' :
-                         'Bakso, Es Teh'}
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-medium">
-                        Rp {(Math.random() * 100000 + 50000).toLocaleString('id-ID', {maximumFractionDigits: 0})}
-                      </div>
-                      <Badge variant="outline" className="text-xs">
-                        {order <= 2 ? 'Baru' : order <= 4 ? 'Diproses' : 'Selesai'}
-                      </Badge>
-                    </div>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {statsCards.map((stat, index) => (
+            <Card key={index} className={`${stat.bgColor} ${stat.borderColor} border-2`}>
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 mb-2">{stat.title}</p>
+                    <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Superuser Only Section */}
-        {isSuperuser && (
-          <div className="mt-8">
-            <Card className="border-yellow-200 bg-yellow-50">
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Shield className="w-5 h-5 text-yellow-600" />
-                  <span>Panel Superuser</span>
-                </CardTitle>
-                <CardDescription>
-                  Fitur khusus untuk superuser
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <button className="p-4 border border-yellow-300 rounded-lg hover:bg-yellow-100 transition-colors text-left">
-                    <Users className="w-6 h-6 text-yellow-600 mb-2" />
-                    <div className="font-medium">Kelola Staff</div>
-                    <div className="text-sm text-gray-600">Tambah, edit, hapus karyawan</div>
-                  </button>
-                  <button className="p-4 border border-yellow-300 rounded-lg hover:bg-yellow-100 transition-colors text-left">
-                    <Settings className="w-6 h-6 text-yellow-600 mb-2" />
-                    <div className="font-medium">Sistem Settings</div>
-                    <div className="text-sm text-gray-600">Konfigurasi lanjutan</div>
-                  </button>
-                  <button className="p-4 border border-yellow-300 rounded-lg hover:bg-yellow-100 transition-colors text-left">
-                    <BarChart3 className="w-6 h-6 text-yellow-600 mb-2" />
-                    <div className="font-medium">Analytics</div>
-                    <div className="text-sm text-gray-600">Data komprehensif</div>
-                  </button>
+                  <div className={`w-12 h-12 ${stat.bgColor} rounded-full flex items-center justify-center`}>
+                    <stat.icon className={`w-6 h-6 ${stat.iconColor}`} />
+                  </div>
                 </div>
               </CardContent>
             </Card>
+          ))}
+        </div>
+
+        {/* Sold Amount Section */}
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-6">Sold Amount</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {soldAmountCards.map((item, index) => (
+              <Card key={index} className={`${item.bgColor} border-2`}>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600 mb-2">{item.title}</p>
+                      <p className="text-xl font-bold text-gray-900">{item.value}</p>
+                    </div>
+                    <div className={`text-4xl font-bold ${item.numberColor}`}>
+                      {item.number}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
-        )}
+        </div>
+
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Sales Report (Last 30 Days)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                <p className="text-gray-500">Chart akan ditampilkan di sini</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Monthly Deposit & Withdraw Report (Last 12 Month)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                <p className="text-gray-500">Chart akan ditampilkan di sini</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Latest Orders */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Latest Orders</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b">
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">User</th>
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">Address</th>
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">Total Price</th>
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">Payment Type</th>
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">Status</th>
+                    <th className="text-left py-3 px-4 font-medium text-gray-700">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      user: 'John Doe',
+                      email: 'john@example.com',
+                      address: 'Jl. Merdeka No. 123',
+                      total: '$28.81 USD',
+                      date: '27/06/25 @ 02 PM',
+                      payment: 'Online',
+                      status: 'Initiated'
+                    },
+                    {
+                      user: 'Jane Smith',
+                      email: 'jane@example.com',
+                      address: 'Jl. Sudirman No. 456',
+                      total: '$19.81 USD',
+                      date: '27/06/25 @ 01 PM',
+                      payment: 'Cash on Delivery',
+                      status: 'Delivered'
+                    }
+                  ].map((order, index) => (
+                    <tr key={index} className="border-b hover:bg-gray-50">
+                      <td className="py-3 px-4">
+                        <div>
+                          <div className="font-medium">{order.user}</div>
+                          <div className="text-sm text-gray-500">{order.email}</div>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-sm">{order.address}</td>
+                      <td className="py-3 px-4">
+                        <div>
+                          <div className="font-medium">{order.total}</div>
+                          <div className="text-sm text-red-500">{order.date}</div>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge variant={order.payment === 'Online' ? 'default' : 'secondary'}>
+                          {order.payment}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge variant={order.status === 'Delivered' ? 'default' : 'secondary'}>
+                          {order.status}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Button size="sm" variant="outline">
+                          View
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
       </div>
-    </div>
+    </DashboardLayout>
   );
 };
 

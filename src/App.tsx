@@ -20,11 +20,20 @@ const App = () => (
       <Sonner />
       <AuthProvider>
         <BrowserRouter>
-          <Navigation />
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/" element={
+              <>
+                <Navigation />
+                <Index />
+              </>
+            } />
+            <Route path="/auth" element={
+              <>
+                <Navigation />
+                <Auth />
+              </>
+            } />
+            <Route path="/dashboard/*" element={<Dashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
