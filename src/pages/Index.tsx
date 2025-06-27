@@ -1,11 +1,12 @@
-
 import { RestaurantHeader } from "@/components/RestaurantHeader";
 import { MenuSection } from "@/components/MenuSection";
 import { Cart } from "@/components/Cart";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { LocationTracker } from "@/components/LocationTracker";
+import { Navigation } from "@/components/Navigation";
 import { menuData } from "@/data/menuData";
 import { useState } from "react";
+import { MapPin, Phone, Clock, Award, Users, Utensils } from "lucide-react";
 
 export interface CartItem {
   id: string;
@@ -136,66 +137,127 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
+      <Navigation />
       <RestaurantHeader />
       
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-12">
         {/* Menu Section */}
-        <section id="menu" className="mb-12">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-gradient mb-4">
-              Menu Spesial Kami
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Nikmati cita rasa autentik Indonesia dengan bahan-bahan pilihan dan resep turun temurun
-            </p>
-          </div>
-          
+        <section id="menu" className="mb-16">
           <MenuSection
             menuData={menuData}
             onAddToCart={addToCart}
           />
         </section>
 
-        {/* Cart Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Cart
-            cart={cartItems}
-            onUpdateItem={updateCartItem}
-            onRemoveItem={removeFromCart}
-            total={calculateTotal()}
-            onCheckout={handleCheckout}
-          />
+        {/* Cart & Info Section */}
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-16">
+          <div className="xl:col-span-2">
+            <Cart
+              cart={cartItems}
+              onUpdateItem={updateCartItem}
+              onRemoveItem={removeFromCart}
+              total={calculateTotal()}
+              onCheckout={handleCheckout}
+            />
+          </div>
           
-          {/* Info Section */}
+          {/* Enhanced Info Section */}
           <div className="space-y-6">
-            <div className="bg-gradient-to-r from-restaurant-light to-white rounded-lg p-6 shadow-md">
-              <h3 className="text-xl font-bold text-restaurant-dark mb-4">
-                📱 Cara Memesan
+            <div className="bg-gradient-to-br from-restaurant-primary to-restaurant-secondary text-white rounded-2xl p-6 shadow-xl">
+              <h3 className="text-xl font-bold mb-4 flex items-center">
+                <Phone className="w-6 h-6 mr-2" />
+                Cara Memesan
               </h3>
-              <ol className="list-decimal list-inside space-y-2 text-gray-700">
+              <ol className="list-decimal list-inside space-y-3 text-white/90">
                 <li>Pilih menu favorit Anda</li>
                 <li>Tambahkan ke keranjang belanja</li>
                 <li>Klik "Lanjut ke Checkout"</li>
                 <li>Isi data pengiriman</li>
-                <li>Pesanan akan dikirim ke WhatsApp</li>
+                <li>Pesanan dikirim ke WhatsApp</li>
               </ol>
             </div>
 
-            <div className="bg-gradient-to-r from-green-50 to-white rounded-lg p-6 shadow-md">
-              <h3 className="text-xl font-bold text-green-800 mb-4">
-                🚚 Info Pengiriman
+            <div className="bg-white rounded-2xl p-6 shadow-lg border">
+              <h3 className="text-xl font-bold text-green-800 mb-4 flex items-center">
+                <MapPin className="w-6 h-6 mr-2" />
+                Info Pengiriman
               </h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>• Gratis ongkir untuk pembelian min. Rp 50.000</li>
-                <li>• Estimasi waktu: 30-45 menit</li>
-                <li>• Area Jakarta & sekitarnya</li>
-                <li>• Pembayaran: Cash/Transfer</li>
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                  Gratis ongkir min. Rp 50.000
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                  Estimasi: 30-45 menit
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                  Area Jakarta & sekitarnya
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                  Pembayaran: Cash/Transfer
+                </li>
               </ul>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 shadow-lg border">
+              <h3 className="text-xl font-bold text-restaurant-dark mb-4 flex items-center">
+                <Award className="w-6 h-6 mr-2" />
+                Mengapa Pilih Kami?
+              </h3>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div className="p-3">
+                  <Users className="w-8 h-8 mx-auto text-restaurant-primary mb-2" />
+                  <div className="font-semibold text-sm">1,234+</div>
+                  <div className="text-xs text-gray-600">Pelanggan Puas</div>
+                </div>
+                <div className="p-3">
+                  <Utensils className="w-8 h-8 mx-auto text-restaurant-primary mb-2" />
+                  <div className="font-semibold text-sm">50+</div>
+                  <div className="text-xs text-gray-600">Menu Pilihan</div>
+                </div>
+                <div className="p-3">
+                  <Clock className="w-8 h-8 mx-auto text-restaurant-primary mb-2" />
+                  <div className="font-semibold text-sm">30 Min</div>
+                  <div className="text-xs text-gray-600">Pengiriman</div>
+                </div>
+                <div className="p-3">
+                  <Award className="w-8 h-8 mx-auto text-restaurant-primary mb-2" />
+                  <div className="font-semibold text-sm">4.8★</div>
+                  <div className="text-xs text-gray-600">Rating</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Contact Section */}
+      <section id="contact" className="bg-restaurant-dark text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-8">Hubungi Kami</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <Phone className="w-8 h-8 mx-auto mb-4 text-restaurant-secondary" />
+              <h3 className="font-semibold mb-2">Telepon</h3>
+              <p>+62 812-3456-7890</p>
+            </div>
+            <div>
+              <MapPin className="w-8 h-8 mx-auto mb-4 text-restaurant-secondary" />
+              <h3 className="font-semibold mb-2">Alamat</h3>
+              <p>Jl. Merdeka No. 123<br />Jakarta Pusat</p>
+            </div>
+            <div>
+              <Clock className="w-8 h-8 mx-auto mb-4 text-restaurant-secondary" />
+              <h3 className="font-semibold mb-2">Jam Buka</h3>
+              <p>Setiap Hari<br />08:00 - 22:00</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
