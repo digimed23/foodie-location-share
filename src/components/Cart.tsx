@@ -60,8 +60,8 @@ export const Cart: React.FC<CartProps> = ({
       <CardContent className="space-y-4">
         {/* Cart Items */}
         <div className="space-y-3 max-h-96 overflow-y-auto">
-          {cart.map((item) => (
-            <div key={`${item.id}-${JSON.stringify(item.customizations)}`} className="border rounded-lg p-3 space-y-2">
+          {cart.map((item, index) => (
+            <div key={`${item.id}-${index}`} className="border rounded-lg p-3 space-y-2">
               <div className="flex justify-between items-start">
                 <div className="flex-1">
                   <h4 className="font-semibold text-sm">{item.name}</h4>

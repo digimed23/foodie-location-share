@@ -214,3 +214,6 @@ export const menuData: MenuCategory[] = [
     ]
   }
 ];
+
+// Export for backward compatibility
+export const menuCategories = menuData;
